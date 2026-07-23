@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: spring_data_redis_cache
+
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/my_database?currentSchema=my_schema
+    username: my_user
+    password: "User@123"
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+      cache-null-values: false
+
+server:
+  port: 8081
+  address: 0.0.0.0
